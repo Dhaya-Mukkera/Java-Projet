@@ -1,0 +1,5 @@
+body { background: #f4f6f9; }
+.login-bg { background: linear-gradient(135deg, #1e3c72, #2a5298); }
+.stat-card { border-left: 5px solid #2a5298; }
+.table thead th { background: #2a5298; color: #fff; white-space: nowrap; }
+.navbar-brand { font-weight: 600; letter-spacing: .3px; }

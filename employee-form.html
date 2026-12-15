@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee Form - Employee Management</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark px-3">
+  <a class="navbar-brand" th:href="@{/dashboard}">Employee Management</a>
+  <form th:action="@{/logout}" method="post" class="m-0">
+    <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+  </form>
+</nav>
+<div class="container py-4">
+  <div class="card shadow-sm"><div class="card-body p-4">
+    <h4 class="mb-3" th:text="${editMode} ? 'Edit Employee' : 'Add Employee'">Employee</h4>
+    <div th:if="${#fields.hasAnyErrors()}" class="alert alert-danger">Please correct the highlighted fields.</div>
+    <form th:action="${editMode} ? @{/employees/update} : @{/employees}" th:object="${employee}" method="post" class="row g-3" novalidate>
+      <div class="col-md-6">
+        <label class="form-label" for="employeeId">Employee ID</label>
+        <input type="text" class="form-control" id="employeeId" th:field="*{employeeId}" th:readonly="${editMode}" maxlength="20"
+               th:classappend="${#fields.hasErrors('employeeId')} ? 'is-invalid'">
+        <div class="invalid-feedback" th:errors="*{employeeId}"></div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="name">Employee Name</label>
+        <input type="text" class="form-control" id="name" th:field="*{name}" maxlength="100"
+               th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'">
+        <div class="invalid-feedback" th:errors="*{name}"></div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="email">Email</label>
+        <input type="email" class="form-control" id="email" th:field="*{email}" maxlength="100"
+               th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'">
+        <div class="invalid-feedback" th:errors="*{email}"></div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="phone">Phone Number</label>
+        <input type="text" class="form-control" id="phone" th:field="*{phone}" maxlength="15" placeholder="Digits only"
+               th:classappend="${#fields.hasErrors('phone')} ? 'is-invalid'">
+        <div class="invalid-feedback" th:errors="*{phone}"></div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="department">Department</label>
+        <input type="text" class="form-control" id="department" th:field="*{department}" maxlength="50"
+               th:classappend="${#fields.hasErrors('department')} ? 'is-invalid'">
+        <div class="invalid-feedback" th:errors="*{department}"></div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="designation">Designation</label>
+        <input type="text" class="form-control" id="designation" th:field="*{designation}" maxlength="50"
+               th:classappend="${#fields.hasErrors('designation')} ? 'is-invalid'">
+        <div class="invalid-feedback" th:errors="*{designation}"></div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="salary">Salary</label>
+        <input type="number" class="form-control" id="salary" th:field="*{salary}" step="0.01" min="0"
+               th:classappend="${#fields.hasErrors('salary')} ? 'is-invalid'">
+        <div class="invalid-feedback" th:errors="*{salary}"></div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="joiningDate">Joining Date</label>
+        <input type="date" class="form-control" id="joiningDate" th:field="*{joiningDate}" 
+               th:classappend="${#fields.hasErrors('joiningDate')} ? 'is-invalid'">
+        <div class="invalid-feedback" th:errors="*{joiningDate}"></div>
+      </div>
+      <div class="col-12">
+        <label class="form-label" for="address">Address</label>
+        <textarea class="form-control" id="address" rows="2" th:field="*{address}" maxlength="255"
+                  th:classappend="${#fields.hasErrors('address')} ? 'is-invalid'"></textarea>
+        <div class="invalid-feedback" th:errors="*{address}"></div>
+      </div>
+      <div class="col-12">
+        <button type="submit" class="btn btn-primary" th:text="${editMode} ? 'Update Employee' : 'Save Employee'">Save</button>
+        <a class="btn btn-outline-secondary" th:href="@{/dashboard}">Cancel</a>
+      </div>
+    </form>
+  </div></div>
+</div>
+</body>
+</html>
